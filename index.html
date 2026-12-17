@@ -76,12 +76,24 @@ body { padding-top: 0; }
 .nav a.label::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
 .nav a.label:hover::after, .nav a.label[aria-current="true"]::after { transform: scaleX(1); }
 .mark { width: auto; height: 24px; display: block; }
+.nav { gap: var(--space-5); }
+.nav-mark { display: block; line-height: 0; transition: color .3s; }
+.nav-mark svg { height: 16px; width: auto; display: block; }
+.nav-mark:hover { color: var(--accent); }
+.lang { margin-left: var(--space-5); display: flex; gap: 2px; padding: 2px; border-radius: 7px; background: rgba(0,0,0,.07); }
+.lang button { font: 500 10px/1 var(--body); letter-spacing: .08em; padding: 5px 8px; border: 0; border-radius: 5px; background: transparent; color: inherit; opacity: .5; cursor: pointer; transition: background .3s, color .3s, opacity .3s; }
+.lang button:hover { opacity: 1; }
+.lang button[aria-pressed="true"] { background: #0b0b0c; color: #fff; opacity: 1; }
+.nav.on-dark .lang { background: rgba(255,255,255,.1); }
+.nav.on-dark .lang button[aria-pressed="true"] { background: #f4f4f5; color: #0b0b0c; }
 
 /* ---------- HERO ---------- */
 .hero-media { position: relative; overflow: hidden; background: #1a1a1c; aspect-ratio: 16 / 7.2; min-height: 320px; }
 .hero-media canvas, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-media video { opacity: 1; transition: opacity .8s ease; filter: grayscale(1) contrast(1.05); }
 .hero-media video.ready { opacity: 1; }
+/* video height is capped so the text and wordmark below it show on load */
+.hero-media { aspect-ratio: auto; min-height: 0; height: min(calc((100vw - 2 * var(--gutter)) * 7.2 / 16), max(240px, calc(100svh - var(--hero-rest, 340px)))); }
 .grain { position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 .hero-meta { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-7); padding-top: var(--space-7); }
@@ -271,6 +283,24 @@ body.on-project #project { display: block; }
 html.anim .rv { opacity: 0; transform: translateY(48px); transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out); transition-delay: var(--d, 0s); }
 html.anim .rv.in { opacity: 1; transform: none; }
 /* services rows slide in horizontally */
+/* hover: the row expands and an image strip opens beside the service name */
+.svc .svc-row { justify-content: flex-start; align-items: flex-start; }
+.svc-strips { display: flex; gap: .14em; margin-left: .3em; }
+.strip { width: 11.7em; height: 0; border-radius: 10px; overflow: hidden; opacity: 0; transition: height 1.1s cubic-bezier(.2,.7,.2,1), opacity .8s ease; }
+.strip img { width: 100%; height: 2.92em; object-fit: cover; display: block; transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.svc-row:hover .strip, .svc-row.is-open .strip { height: 2.92em; opacity: 1; }
+.svc-row:hover .strip img, .svc-row.is-open .strip img { transform: none; }
+.svc .svc-row.is-open { color: var(--accent); }
+.svc .svc-row.is-open span { transform: translateX(.18em); }
+/* touch screens: the row in the middle of the screen opens while scrolling, image below the name */
+@media (hover: none) and (max-width: 900px) {
+  .svc .svc-row:has(.svc-strips) { flex-direction: column; gap: 0; }
+  .svc-strips { margin-left: 0; width: 100%; }
+  .strip { width: 100%; }
+  .strip img { height: calc((100vw - 2 * var(--gutter)) / 4); }
+  .svc-row.is-open .strip { height: calc((100vw - 2 * var(--gutter)) / 4); margin-top: var(--space-3); }
+  .strip { transition: height 1.1s cubic-bezier(.2,.7,.2,1), opacity .8s ease, margin-top 1.1s cubic-bezier(.2,.7,.2,1); }
+}
 html.anim .svc.rv { transform: translateX(-64px); }
 html.anim .svc.rv.in { transform: none; }
 html.anim .rv-down { opacity: 0; transform: translateY(-16px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
@@ -308,9 +338,13 @@ html.anim #project .rv-clip > * { transform: none !important; transition: none !
   .about { grid-template-columns: 1fr; gap: var(--space-6); }
   #about::after { background: linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,.78) 45%, #000 100%); }
   :root { --gutter: var(--space-3); --section: var(--space-7); --grid-gap: var(--space-3); --col-gap: var(--space-5); }
-  .nav ul { gap: var(--space-3); }
-  .nav { padding: 12px var(--space-4); }
-  .hero-media { aspect-ratio: 4 / 5; }
+  .nav ul { gap: 10px; }
+  .nav { padding: 10px 12px 10px 16px; gap: 14px; }
+  .nav a.label { font-size: 10px; letter-spacing: .06em; }
+  .nav-mark svg { height: 14px; }
+  .lang button { padding: 5px 6px; }
+  .lang { margin-left: 6px; }
+  .hero-media { height: min(calc((100vw - 2 * var(--gutter)) * 5 / 4), max(240px, calc(100svh - var(--hero-rest, 260px)))); }
   .hero-meta { grid-template-columns: 1fr; }
   .hero-meta .line { display: none; }
   .hero-meta h1 { text-align: left; white-space: normal; }
@@ -322,14 +356,19 @@ html.anim #project .rv-clip > * { transform: none !important; transition: none !
 <body>
 
 <header class="nav wrap rv-down">
+  <a class="nav-mark" href="#top" aria-label="AdriLampert"><svg viewBox="0 0 515 413" fill="currentColor" aria-hidden="true"><polygon points="88.43 258.81 1 411.66 175.87 411.66 88.43 258.81"/><path d="M236.86,1.34l-77.66,133.9,159.64,276.43h194.16s-46.33-12.23-78.82-68.14C402.15,288.4,236.86,1.34,236.86,1.34Z"/></svg></a>
   <nav aria-label="Main">
     <ul>
-      <li><a class="label" href="#top">Home</a></li>
-      <li><a class="label" href="#about">About</a></li>
-      <li><a class="label" href="#projects">Projects</a></li>
-      <li><a class="label" href="#contact">Contact</a></li>
+      <li><a class="label" href="#top" data-pt="Início">Home</a></li>
+      <li><a class="label" href="#about" data-pt="Sobre">About</a></li>
+      <li><a class="label" href="#projects" data-pt="Projetos">Projects</a></li>
+      <li><a class="label" href="#contact" data-pt="Contato">Contact</a></li>
     </ul>
   </nav>
+  <div class="lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="pt" lang="pt-BR">PT</button>
+    <button type="button" data-lang="en" lang="en">EN</button>
+  </div>
 </header>
 
 <main id="home">
@@ -342,9 +381,9 @@ html.anim #project .rv-clip > * { transform: none !important; transition: none !
     </div>
 
     <div class="hero-meta">
-      <p class="label left rv" style="--d:.7s">Essence of disruption,<br>creativity and soul</p>
+      <p class="label left rv" style="--d:.7s" data-pt="Essência de disrupção,<br>criatividade e alma">Essence of disruption,<br>creativity and soul</p>
       <div class="line rv-line" style="--d:.6s" aria-hidden="true"></div>
-      <h1 class="rv-mask"><span class="ln"><span style="--d:.55s">Creative Brand</span></span><span class="ln"><span style="--d:.65s">Design &amp; Photography</span></span></h1>
+      <h1 class="rv-mask"><span class="ln"><span style="--d:.55s" data-pt="Design de Marca">Creative Brand</span></span><span class="ln"><span style="--d:.65s" data-pt="Criativo &amp; Fotografia">Design &amp; Photography</span></span></h1>
     </div>
     <div class="wordmark rv-mask" style="--d:.75s" role="img" aria-label="AdriLampert"><svg viewBox="231 317 904 137" fill="currentColor" aria-hidden="true"><path d="M296.98,383.43h-40.55l-12.61,39.54h-11.75l32.67-101.01h24.07l32.52,101.01h-11.61l-12.75-39.54ZM293.83,373.4l-15.47-48.14h-3.3l-15.33,48.14h34.1Z"/><path d="M397.56,422.97v-10.46l2.01-8.02h-3.44c-3.01,11.03-12.61,19.92-28.8,19.92-20.63,0-33.96-15.9-33.96-37.11s13.33-36.97,33.96-36.97c16.19,0,25.79,8.88,28.8,20.06h3.44l-2.01-8.17v-44.56h11.75v105.31h-11.75ZM370.77,360.36c-14.76,0-25.65,8.02-25.65,26.94s10.89,27.08,25.65,27.08,26.79-8.02,26.79-27.08-12.04-26.94-26.79-26.94Z"/><path d="M432.52,360.22c0-6.73,3.15-10.03,9.89-9.74l39.55,1.29v10.03l-37.68-1.29v62.47h-11.75v-62.76Z"/><path d="M495.71,412.95h20.06v-52.44l-14.76,1.29v-10.03l16.48-1.43c6.73-.57,9.31,3.15,9.31,8.6v54.02h20.06v10.03h-51.15v-10.03ZM509.18,330.42c0-5.45,4.44-9.89,10.32-9.89s10.32,4.44,10.32,9.89c0,5.73-4.58,10.03-10.32,10.03s-10.32-4.3-10.32-10.03Z"/><path d="M567.07,422.97v-104.2h12.62v93.01h48.44v11.19h-61.06Z"/><path d="M671.9,424.81c-4.95,0-9.45-.94-13.48-2.82-4.04-1.88-7.24-4.61-9.62-8.19-2.38-3.58-3.56-7.91-3.56-13,0-4.48.88-8.12,2.65-10.91,1.76-2.8,4.12-4.99,7.07-6.59,2.95-1.59,6.22-2.79,9.79-3.59,3.58-.8,7.18-1.43,10.81-1.91,4.75-.61,8.61-1.08,11.58-1.4,2.97-.32,5.14-.87,6.51-1.65,1.37-.78,2.06-2.14,2.06-4.07v-.41c0-5.02-1.37-8.92-4.1-11.7-2.73-2.78-6.86-4.17-12.39-4.17s-10.23,1.25-13.48,3.76c-3.26,2.51-5.55,5.19-6.87,8.04l-11.4-4.07c2.04-4.75,4.76-8.45,8.17-11.12s7.14-4.53,11.19-5.6c4.05-1.07,8.05-1.6,11.98-1.6,2.51,0,5.4.3,8.67.89,3.27.59,6.44,1.81,9.51,3.64,3.07,1.83,5.62,4.6,7.66,8.29,2.04,3.7,3.05,8.65,3.05,14.86v51.49h-12.01v-10.58h-.61c-.81,1.7-2.17,3.51-4.07,5.44s-4.43,3.58-7.58,4.94c-3.15,1.36-7,2.04-11.55,2.04ZM673.73,414.02c4.75,0,8.76-.93,12.03-2.8,3.27-1.86,5.75-4.27,7.43-7.22,1.68-2.95,2.52-6.05,2.52-9.31v-10.99c-.51.61-1.62,1.16-3.33,1.65s-3.68.92-5.9,1.27-4.38.66-6.46.92c-2.09.25-3.77.47-5.06.64-3.12.41-6.03,1.06-8.73,1.96-2.7.9-4.87,2.24-6.51,4.02-1.65,1.78-2.47,4.2-2.47,7.25,0,4.17,1.55,7.32,4.66,9.44,3.1,2.12,7.05,3.18,11.83,3.18Z"/><path d="M732.57,422.97v-78.15h11.6v12.21h1.02c1.63-4.17,4.26-7.42,7.89-9.74,3.63-2.32,7.99-3.49,13.08-3.49s9.46,1.16,12.9,3.49c3.44,2.32,6.13,5.57,8.06,9.74h.81c2-4.04,5-7.25,9.01-9.64,4-2.39,8.8-3.59,14.4-3.59,6.99,0,12.7,2.18,17.15,6.54,4.44,4.36,6.67,11.14,6.67,20.33v52.31h-12.01v-52.31c0-5.77-1.58-9.89-4.73-12.36-3.15-2.48-6.87-3.71-11.14-3.71-5.5,0-9.75,1.65-12.77,4.96-3.02,3.31-4.53,7.49-4.53,12.54v50.88h-12.21v-53.53c0-4.44-1.44-8.03-4.33-10.76-2.88-2.73-6.6-4.1-11.14-4.1-3.12,0-6.03.83-8.73,2.49s-4.87,3.96-6.51,6.89c-1.65,2.93-2.47,6.32-2.47,10.15v48.85h-12.01Z"/><path d="M859.99,452.28v-107.46h11.6v12.42h1.42c.88-1.36,2.11-3.09,3.69-5.21,1.58-2.12,3.85-4.02,6.82-5.7,2.97-1.68,7-2.52,12.08-2.52,6.58,0,12.38,1.65,17.4,4.94,5.02,3.29,8.94,7.96,11.75,13.99,2.82,6.04,4.22,13.16,4.22,21.37s-1.41,15.44-4.22,21.5c-2.82,6.05-6.72,10.74-11.7,14.04-4.99,3.31-10.74,4.96-17.25,4.96-5.02,0-9.04-.84-12.06-2.52-3.02-1.68-5.34-3.59-6.97-5.75-1.63-2.15-2.88-3.94-3.77-5.37h-1.02v41.32h-12.01ZM871.79,383.9c0,5.9.86,11.1,2.59,15.59,1.73,4.5,4.26,8.01,7.58,10.53,3.32,2.53,7.39,3.79,12.21,3.79s9.22-1.33,12.59-3.99c3.38-2.66,5.92-6.26,7.63-10.79s2.57-9.57,2.57-15.14-.84-10.46-2.52-14.88c-1.68-4.43-4.21-7.94-7.58-10.53-3.38-2.59-7.61-3.89-12.69-3.89s-8.99,1.23-12.31,3.69c-3.33,2.46-5.83,5.89-7.53,10.28-1.7,4.39-2.54,9.51-2.54,15.34Z"/><path d="M982.93,424.6c-7.53,0-14.02-1.67-19.46-5.01-5.44-3.34-9.63-8.02-12.57-14.04-2.93-6.02-4.4-13.03-4.4-21.04s1.47-15.07,4.4-21.19c2.93-6.12,7.04-10.9,12.31-14.35,5.27-3.44,11.44-5.17,18.5-5.17,4.07,0,8.09.68,12.06,2.04,3.97,1.36,7.58,3.55,10.84,6.59,3.26,3.04,5.85,7.05,7.79,12.03s2.9,11.13,2.9,18.42v5.09h-60.24v-10.38h48.03c0-4.41-.87-8.34-2.62-11.8-1.75-3.46-4.22-6.19-7.43-8.19-3.21-2-6.98-3-11.32-3-4.78,0-8.91,1.18-12.39,3.54-3.48,2.36-6.15,5.42-8.01,9.18-1.87,3.77-2.8,7.8-2.8,12.11v6.92c0,5.9,1.03,10.9,3.08,14.98,2.05,4.09,4.91,7.19,8.57,9.31,3.66,2.12,7.92,3.18,12.77,3.18,3.15,0,6.01-.45,8.57-1.35,2.56-.9,4.77-2.26,6.64-4.07s3.31-4.08,4.33-6.79l11.6,3.26c-1.22,3.93-3.27,7.39-6.16,10.35-2.88,2.97-6.45,5.28-10.69,6.92-4.24,1.65-9.01,2.47-14.3,2.47Z"/><path d="M1036.47,422.97v-78.15h11.6v11.8h.81c1.42-3.87,4-7,7.73-9.41,3.73-2.41,7.94-3.61,12.62-3.61.88,0,1.98.02,3.31.05,1.32.03,2.32.08,3,.15v12.21c-.41-.1-1.33-.26-2.77-.48-1.44-.22-2.96-.33-4.55-.33-3.8,0-7.18.79-10.15,2.37-2.97,1.58-5.31,3.75-7.02,6.51s-2.57,5.91-2.57,9.44v49.46h-12.01Z"/><path d="M1131.53,344.82v10.18h-40.5v-10.18h40.5ZM1102.84,326.1h12.01v74.49c0,3.39.5,5.93,1.5,7.61,1,1.68,2.29,2.8,3.87,3.36,1.58.56,3.25.84,5.01.84,1.32,0,2.41-.08,3.26-.23.85-.15,1.53-.28,2.04-.38l2.44,10.79c-.81.31-1.95.62-3.41.94-1.46.32-3.31.48-5.55.48-3.39,0-6.71-.73-9.95-2.19s-5.92-3.68-8.04-6.67c-2.12-2.98-3.18-6.75-3.18-11.29v-77.75Z"/></svg></div>
   </section>
@@ -358,32 +397,32 @@ html.anim #project .rv-clip > * { transform: none !important; transition: none !
   <!-- SERVICES -->
   <section class="block wrap no-rule" aria-labelledby="services-h">
     <div class="svc-head rv">
-      <h2 class="label" id="services-h">(Services)</h2>
+      <h2 class="label" id="services-h" data-pt="(Serviços)">(Services)</h2>
     </div>
     <div class="svc-list">
-      <div class="svc rv" style="--d:0.00s"><div class="svc-row"><span>Logo</span></div></div>
-      <div class="svc rv" style="--d:0.06s"><div class="svc-row"><span>Visual</span></div></div>
-      <div class="svc rv" style="--d:0.12s"><div class="svc-row"><span>Direction</span></div></div>
-      <div class="svc rv" style="--d:0.18s"><div class="svc-row"><span>Naming</span></div></div>
-      <div class="svc rv" style="--d:0.24s"><div class="svc-row"><span>Web</span></div></div>
-      <div class="svc rv" style="--d:0.30s"><div class="svc-row"><span>Packaging</span></div></div>
-      <div class="svc rv" style="--d:0.36s"><div class="svc-row"><span>Print</span></div></div>
+      <div class="svc rv" style="--d:0.00s"><div class="svc-row"><span data-pt="Design de Logo">Logo Design</span><div class="svc-strips" aria-hidden="true"><div class="strip"><img src="media/services/logo-design-1.jpg" alt="" loading="lazy"></div></div></div></div>
+      <div class="svc rv" style="--d:0.06s"><div class="svc-row"><span data-pt="Identidade Visual">Visual Identity</span><div class="svc-strips" aria-hidden="true"><div class="strip"><img src="media/services/visual-identity-1.jpg" alt="" loading="lazy"></div></div></div></div>
+      <div class="svc rv" style="--d:0.12s"><div class="svc-row"><span data-pt="Estratégia de Marca">Brand Strategy</span></div></div>
+      <div class="svc rv" style="--d:0.18s"><div class="svc-row"><span data-pt="Direção de Arte">Art Direction</span></div></div>
+      <div class="svc rv" style="--d:0.24s"><div class="svc-row"><span data-pt="Embalagem">Packaging</span></div></div>
+      <div class="svc rv" style="--d:0.30s"><div class="svc-row"><span data-pt="Materiais">Collateral</span></div></div>
+      <div class="svc rv" style="--d:0.36s"><div class="svc-row"><span data-pt="Redes Sociais">Social Media</span></div></div>
     </div>
   </section>
 
   <!-- ABOUT -->
   <section id="about" class="block wrap" aria-labelledby="about-h">
     <div class="about rv-group">
-      <h2 class="sr-only" id="about-h">About</h2>
+      <h2 class="sr-only" id="about-h" data-pt="Sobre">About</h2>
       <div class="about-text">
         <p class="about-kicker rv">Adriano Lampert</p>
-        <p class="big rv" style="--d:.1s">I design brands with <span class="hl">disruption, creativity and soul.</span></p>
-        <p class="rv" style="--d:.2s">With solid experience in the creative field, built alongside marketing teams and design studios, I have been actively involved in every stage of the creative process, from the first concept to the final delivery. I'm always ready for the challenges the world of creation brings.</p>
+        <p class="big rv" style="--d:.1s" data-pt="Eu crio marcas com <span class=&quot;hl&quot;>disrupção, criatividade e alma.</span>">I design brands with <span class="hl">disruption, creativity and soul.</span></p>
+        <p class="rv" style="--d:.2s" data-pt="Com sólida experiência na área criativa, construída ao lado de equipes de marketing e estúdios de design, participo ativamente de todas as etapas do processo criativo, do primeiro conceito à entrega final. Estou sempre pronto para os desafios que o mundo da criação traz.">With solid experience in the creative field, built alongside marketing teams and design studios, I have been actively involved in every stage of the creative process, from the first concept to the final delivery. I'm always ready for the challenges the world of creation brings.</p>
         <ul class="about-links rv" style="--d:.3s">
           <li><a href="https://www.instagram.com/adrilampert.co/">Instagram</a></li>
           <li><a href="https://www.behance.net/adrilampert">Behance</a></li>
           <li><a href="https://www.linkedin.com/in/adriano-lampert/">LinkedIn</a></li>
-          <li><a href="#contact">Let's talk</a></li>
+          <li><a href="#contact" data-pt="Vamos conversar">Let's talk</a></li>
         </ul>
       </div>
       <div class="ph rv-clip" role="img" aria-label="Portrait placeholder">
@@ -401,7 +440,7 @@ html.anim #project .rv-clip > * { transform: none !important; transition: none !
 <section class="f-cta" aria-label="Closing">
   <div class="f-stage">
     <video class="f-video" data-src="media/cta.mp4" muted loop playsinline autoplay preload="auto" poster="media/cta-poster.jpg" aria-hidden="true"></video>
-    <p class="f-tag rv-mask"><span class="ln"><span>Let's build a brand with disruption,</span></span><span class="ln ln-indent"><span style="--d:.1s">creativity and soul</span></span></p>
+    <p class="f-tag rv-mask"><span class="ln"><span data-pt="Vamos construir uma marca com disrupção,">Let's build a brand with disruption,</span></span><span class="ln ln-indent"><span style="--d:.1s" data-pt="criatividade e alma">creativity and soul</span></span></p>
   </div>
 </section>
 
@@ -409,11 +448,11 @@ html.anim #project .rv-clip > * { transform: none !important; transition: none !
   <div class="wrap">
     <div class="f-cols rv">
       <div class="f-col">
-        <p class="f-h">Contact</p>
+        <p class="f-h" data-pt="Contato">Contact</p>
         <a class="f-link" href="mailto:adrianolampert@gmail.com">adrianolampert@gmail.com</a>
       </div>
       <div class="f-col">
-        <p class="f-h">Social</p>
+        <p class="f-h" data-pt="Redes">Social</p>
         <div class="f-row">
           <a class="f-link" href="https://www.instagram.com/adrilampert.co/">Instagram</a>
           <a class="f-link" href="https://www.behance.net/adrilampert">Behance</a>
@@ -426,8 +465,8 @@ html.anim #project .rv-clip > * { transform: none !important; transition: none !
       <div class="f-sign">
         <span class="f-link">AdriLampert.co</span>
         <span class="f-link" aria-hidden="true">–</span>
-        <span class="f-h">Embrace the essence of disruption, creativity and soul</span>
-        <span class="f-h"><span id="yr"></span> © All rights reserved</span>
+        <span class="f-h" data-pt="Abrace a essência da disrupção, criatividade e alma">Embrace the essence of disruption, creativity and soul</span>
+        <span class="f-h"><span id="yr"></span> <span data-pt="© Todos os direitos reservados">© All rights reserved</span></span>
       </div>
     </div>
   </div>
@@ -450,8 +489,25 @@ const ANIM = document.documentElement.classList.contains("anim");
    images      imagens da galeria, na ordem
    ========================================================= */
 const TBA = "To be added";
+// ---------- Language (EN / PT-BR) ----------
+const UI = {
+  en: { all: "← All projects", services: "Services", industry: "Industry", year: "Year", country: "Country", latest: "Latest works.", seeAll: "See all projects" },
+  pt: { all: "← Todos os projetos", services: "Serviços", industry: "Segmento", year: "Ano", country: "País", latest: "Trabalhos recentes.", seeAll: "Ver todos os projetos" }
+};
+let LANG = (() => { try { const l = localStorage.getItem("lang"); if (l === "pt" || l === "en") return l; } catch (e) {} return /^pt/i.test(navigator.language || "") ? "pt" : "en"; })();
+const t = k => UI[LANG][k];
+const L = (p, k) => (LANG === "pt" && p.pt && p.pt[k] != null) ? p.pt[k] : p[k];
+function applyLang() {
+  document.documentElement.lang = LANG === "pt" ? "pt-BR" : "en";
+  document.querySelectorAll("[data-pt]").forEach(el => {
+    if (el.dataset.en == null) el.dataset.en = el.innerHTML;
+    el.innerHTML = LANG === "pt" ? el.dataset.pt : el.dataset.en;
+  });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+}
 const PROJECTS = [
-  { slug: "gattito-cat-cafe", title: "Gattito Cat Café",
+  { slug: "gattito-cat-cafe",
+    pt: {"summary": "Entre o aroma do café recém-passado e o som suave de um miado.", "services": "Identidade Visual, Ilustração", "industry": "Cafeteria & Hospitalidade", "country": "Espanha", "description": ["O conceito une a cultura do café a uma atmosfera acolhedora de estilo felino, criando uma marca contemporânea, carismática e memorável.", "A paleta principal combina vermelho terracota, preto intenso e bege quente, evocando calor, aconchego e sofisticação. A tipografia é limpa, moderna e funcional, e dialoga com um sistema gráfico expressivo composto por ilustrações autorais."], "credits": ["Direção Criativa: Adriano S. Lampert", "Ilustrações: Bruna E. Dienstmann", "Estúdio: adrilampert.co"]}, title: "Gattito Cat Café",
     summary: "Between the aroma of freshly brewed coffee and the soft sound of a meow.",
     services: "Brand Identity, Illustration", industry: "Café & Hospitality", year: "2024", country: "Spain",
     description: [
@@ -461,7 +517,8 @@ const PROJECTS = [
     credits: ["Creative Director: Adriano S. Lampert", "Illustrations: Bruna E. Dienstmann", "Studio: adrilampert.co"],
     thumb: "media/gattito/thumb.jpg", cover: "media/gattito/01.jpg",
     images: ["02","03","04","05","06","07","08","09"].map(n => `media/gattito/${n}.jpg`) },
-  { slug: "vereadores-guapore", title: "Câmara de Vereadores: Guaporé",
+  { slug: "vereadores-guapore",
+    pt: {"summary": "Proposta de uma nova identidade visual.", "services": "Identidade Visual, Iconografia", "industry": "Setor Público", "country": "Brasil", "description": ["O projeto de atualização da identidade visual da Câmara de Vereadores de Guaporé busca modernizar a comunicação institucional, fortalecendo e legitimando sua presença, sem abrir mão dos verdadeiros valores do Legislativo Municipal.", "A nova identidade busca mais clareza, acessibilidade e unidade visual em todos os canais e materiais da Câmara, estreitando os laços com a população e promovendo uma imagem mais contemporânea e democrática da instituição."], "credits": ["Direção Criativa: Adriano Lampert", "Iconografia: João Pedro Sonaglio Pin", "Estúdio: adrilampert.co"]}, title: "Câmara de Vereadores: Guaporé",
     summary: "Proposal for a new visual identity.",
     services: "Brand Identity, Iconography", industry: "Public Sector", year: "2025", country: "Brazil",
     description: [
@@ -471,7 +528,8 @@ const PROJECTS = [
     credits: ["Creative Director: Adriano Lampert", "Iconography: João Pedro Sonaglio Pin", "Studio: adrilampert.co"],
     thumb: "media/guapore/thumb.jpg", cover: "media/guapore/02.jpg",
     images: ["01","03","04","05","06","07","08","09","10","11","12"].map(n => `media/guapore/${n}.jpg`) },
-  { slug: "avaliare", title: "Avaliare",
+  { slug: "avaliare",
+    pt: {"services": "Identidade Visual, Web, Impressos", "industry": "Psicologia", "country": "Brasil", "description": ["A Avaliare surgiu como a face pública de uma atuação conjunta entre a Psicologia e o Direito, conhecida como Psicologia Jurídica, movida pelo sonho de realizar avaliações psicológicas, perícias e atendimentos clínicos. Mais tarde, ampliou sua atuação por meio de parcerias com outras áreas, como a Psicopedagogia, para atendimentos e avaliações em escolas, e a Psicologia Positiva, aplicada ao contexto das organizações.", "O principal objetivo da marca é transmitir transparência, clareza e profissionalismo, tornando-a uma espécie de folha em branco à espera de conteúdo. O símbolo é construído a partir de sinais de check que expressam confiança no sucesso de cada avaliação, dispostos de forma a criar caminhos abertos a serem percorridos."]}, title: "Avaliare",
     summary: "",
     services: "Brand Identity, Web, Print", industry: "Psychology", year: "2021", country: "Brazil",
     description: [
@@ -480,7 +538,8 @@ const PROJECTS = [
     ],
     thumb: "media/avaliare/thumb.jpg", cover: "media/avaliare/06.jpg",
     images: ["01","02","03","04","05","07","08"].map(n => `media/avaliare/${n}.jpg?v=2`) },
-  { slug: "shadows-of-asgard", title: "Shadows of Asgard",
+  { slug: "shadows-of-asgard",
+    pt: {"summary": "Identidade visual para um clã de games formado por amigos de longa data, construída a partir do conceito de um time de e-sports.", "services": "Identidade Visual, Design Gráfico", "industry": "Games & E-sports", "country": "Brasil", "description": ["“Guerreiros destemidos, que juraram proteger com a própria vida o antigo mundo místico de Asgard. Capazes de enfrentar hordas de inimigos de uma só vez, com máxima destreza e sem piedade” - É assim que um grupo de amigos unidos pelos games gosta de se chamar nos intervalos de cada partida.", "Shadows of Asgard é o nome de um clã de games formado por amigos de longa data, em que cada membro compartilha não só o desejo de alcançar a vitória, mas também uma amizade verdadeira e uma paixão inquestionável por videogames. Juntos, formam uma verdadeira legião: um esquadrão capaz de criar memórias divertidas e emocionantes em cada partida.", "A ideia de criar uma identidade visual parte do conceito de um time de e-sports, capaz de competir de igual para igual com grandes atletas virtuais e liderar diferentes cenários competitivos, formando uma equipe de verdadeiros guerreiros virtuais."]}, title: "Shadows of Asgard",
     summary: "Visual identity for a gaming clan of long-time friends, built on the concept of an e-sports team.",
     services: "Brand Identity, Graphic Design", industry: "Gaming & E-sports", year: "2024", country: "Brazil",
     description: [
@@ -501,7 +560,8 @@ const PROJECTS = [
     tags: ["Esports Logo", "Esports", "Shield", "Celtic", "Jersey", "Games", "Valorant", "LoL", "Tree"],
     thumb: "media/asgard/thumb.jpg", cover: "media/asgard/01.jpg",
     images: ["02","03","04","05","06","07","08","09","10"].map(n => `media/asgard/${n}.jpg`) },
-  { slug: "janaina-silva", title: "Janaína Silva: Consultoria Astrológica",
+  { slug: "janaina-silva",
+    pt: {"summary": "Identidade visual para uma astróloga que está iniciando sua trajetória profissional.", "services": "Identidade Visual, Ilustração", "industry": "Astrologia", "country": "Brasil", "description": ["Janaína Silva está iniciando sua trajetória profissional, buscando guiar seus clientes pelas complexidades do zodíaco e oferecer percepções valiosas a quem deseja entender melhor a influência dos astros em sua vida."], "credits": ["Estúdio: adrilampert.co"]}, title: "Janaína Silva: Consultoria Astrológica",
     summary: "Brand identity for an astrologer beginning her professional journey.",
     services: "Brand Identity, Illustration", industry: "Astrology", year: "2023", country: "Brazil",
     description: [
@@ -510,7 +570,8 @@ const PROJECTS = [
     credits: ["Studio: adrilampert.co"],
     thumb: "media/janaina/thumb.jpg", cover: "media/janaina/01.jpg",
     images: ["02","03","04","05","06","07","08","09","10"].map(n => `media/janaina/${n}.jpg`) },
-  { slug: "will-k-barber-shop", title: "Will K. Barber Shop",
+  { slug: "will-k-barber-shop",
+    pt: {"summary": "Uma marca construída sobre a tradição das barbearias, os naipes do baralho e uma referência às raízes holandesas do proprietário.", "services": "Identidade Visual, Ilustração", "industry": "Barbearia", "country": "Brasil", "description": ["A ideia central foi desenvolver uma marca que transmitisse um melhor posicionamento no mercado, além de ampliar o apelo junto ao público já atendido e aos futuros clientes. O novo visual foi estudado para atender às necessidades solicitadas, combinando elementos que representam o cliente e tornam a identidade autêntica.", "Para esta marca, escolhi elementos populares de barbearia, naipes do baralho e a ilustração de um moinho de vento, que simboliza a descendência holandesa do sobrenome do proprietário, representado pela letra K."], "credits": ["Estúdio: adrilampert.co"]}, title: "Will K. Barber Shop",
     summary: "A brand built on barbershop tradition, card suits and a nod to the owner's Dutch roots.",
     services: "Brand Identity, Illustration", industry: "Barbershop", year: "2020", country: "Brazil",
     description: [
@@ -520,7 +581,8 @@ const PROJECTS = [
     credits: ["Studio: adrilampert.co"],
     thumb: "media/willk/thumb.jpg", cover: "media/willk/01.jpg",
     images: ["02","03","04","05","06","07"].map(n => `media/willk/${n}.jpg`) },
-  { slug: "revista-dose", title: "Revista Dose",
+  { slug: "revista-dose",
+    pt: {"summary": "Design editorial para uma revista sobre estilos de vida mais inteligentes e sustentáveis.", "services": "Design Editorial, Ilustração, Branding", "industry": "Editorial", "country": "Brasil", "description": ["Em um mundo onde o estilo de vida nas cidades muda a cada instante, e os potenciais de cada um são explorados, descomplicar é a solução. Papel desempenhado pelas tecnologias que estão presentes em vários momentos de nossas vidas e de diferentes formas.", "São elas que nos acompanham desde os nossos primeiros passos até a vida adulta. Que movem nossa casa. E nos levam até o trabalho. Elas nos aproximam das pessoas. E compartilham nossas histórias. Dão o mundo, na palma da nossa mão. Crescem e evoluem junto com a gente.", "E é através de pequenas doses que a revista DOSE busca tornar acessíveis e interessantes estilos de vida mais inteligentes e sustentáveis. Queremos entregar doses de informação para quem está interessado em estar bem informado e busca fazer parte desta mudança."], "credits": ["Em colaboração com Ana Ritter", "Estúdio: adrilampert.co"]}, title: "Revista Dose",
     summary: "Editorial design for a magazine about smarter, more sustainable ways of living.",
     services: "Editorial Design, Illustration, Branding", industry: "Publishing", year: "2020", country: "Brazil",
     description: [
@@ -622,11 +684,11 @@ function renderProject(idx) {
     ? p.images.map(src => imgBox(src)).join("")
     : [1, 2, 3, 4].map(n => imgBox("", "Image " + pad(n), "1600 × 1200")).join("");
   document.getElementById("project").innerHTML = `
-  <a class="label back" href="#projects">← All projects</a>
+  <a class="label back" href="#projects">${t("all")}</a>
   <header class="p-head">
     <div>
       <h1 class="rv-mask"><span class="ln"><span>${esc(p.title)}</span></span></h1>
-      ${p.summary ? `<h2 class="p-sum rv" style="--d:.15s">${esc(p.summary)}</h2>` : ""}
+      ${L(p,"summary") ? `<h2 class="p-sum rv" style="--d:.15s">${esc(L(p,"summary"))}</h2>` : ""}
     </div>
   </header>
   ${p.cover
@@ -634,17 +696,17 @@ function renderProject(idx) {
     : `<div class="rv-group"><div class="ph p-cover rv-clip" style="--d:.2s" role="img" aria-label="Cover image placeholder"><div class="ph-inner"></div><div class="ph-tag label"><b>Cover image</b><span>1920 × 1080</span></div></div></div>`}
   <section class="p-info">
     <div class="p-row p-split rv"><dl class="p-meta">
-      <div><dt>Services</dt><dd>${esc(p.services)}</dd></div>
-      <div><dt>Industry</dt><dd>${esc(p.industry)}</dd></div>
-      <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
-      <div><dt>Country</dt><dd>${esc(p.country || TBA)}</dd></div>
-    </dl><div class="p-text">${[].concat(p.description).map((t, i) => `<p class="${i ? "p-par" : "p-desc"}">${esc(t)}</p>`).join("")}${p.credits ? `<ul class="p-credits">${p.credits.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}</div></div>
+      <div><dt>${t("services")}</dt><dd>${esc(L(p,"services"))}</dd></div>
+      <div><dt>${t("industry")}</dt><dd>${esc(L(p,"industry"))}</dd></div>
+      <div><dt>${t("year")}</dt><dd>${esc(p.year)}</dd></div>
+      <div><dt>${t("country")}</dt><dd>${esc(L(p,"country") || TBA)}</dd></div>
+    </dl><div class="p-text">${[].concat(L(p,"description")).map((x, i) => `<p class="${i ? "p-par" : "p-desc"}">${esc(x)}</p>`).join("")}${L(p,"credits") ? `<ul class="p-credits">${L(p,"credits").map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}</div></div>
   </section>
   <div class="p-gallery">${gallery}</div>
   <section class="p-latest">
     <div class="p-latest-head rv">
-      <h2 class="p-latest-h">Latest works.</h2>
-      <a class="ulink" href="#projects"><span>See all projects</span> <span class="ar" aria-hidden="true">↗</span></a>
+      <h2 class="p-latest-h">${t("latest")}</h2>
+      <a class="ulink" href="#projects"><span>${t("seeAll")}</span> <span class="ar" aria-hidden="true">↗</span></a>
     </div>
     <div class="p-more">${others.map((o, i) => `
       <a class="work rv" style="--d:${i * 0.1}s" href="#work-${o.slug}" aria-label="${esc(o.title)}">
@@ -679,7 +741,34 @@ function route() {
   observe(document.getElementById("project"));
 }
 addEventListener("hashchange", route);
+applyLang();
 route();
+// Touch screens: open the service row nearest the middle of the screen while scrolling
+if (matchMedia("(hover: none)").matches) {
+  const rows = [...document.querySelectorAll(".svc-row")];
+  let raf = 0;
+  const pick = () => {
+    raf = 0;
+    const mid = innerHeight * 0.45; let best = null, bd = Infinity;
+    rows.forEach(r => { const b = r.getBoundingClientRect(); const d = Math.abs((b.top + 30) - mid); if (b.bottom > 0 && b.top < innerHeight && d < bd) { bd = d; best = r; } });
+    if (best && bd > innerHeight * 0.3) best = null;
+    rows.forEach(r => r.classList.toggle("is-open", r === best));
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(pick); }, { passive: true });
+  pick();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.lang === LANG) return;
+  LANG = b.dataset.lang;
+  try { localStorage.setItem("lang", LANG); } catch (e) {}
+  applyLang();
+  const y = scrollY;
+  if (document.body.classList.contains("on-project")) {
+    const idx = PROJECTS.findIndex(p => "work-" + p.slug === location.hash.slice(1));
+    if (idx >= 0) { renderProject(idx); document.querySelectorAll("#project .rv, #project .rv-mask, #project .rv-line, #project .rv-group, #project .rv-clip").forEach(el => el.classList.add("in")); scrollTo(0, y); }
+  }
+  dispatchEvent(new Event("resize"));
+}));
 
 if (ANIM) {
   const hero = document.querySelectorAll(".nav.rv-down, #top .rv, #top .rv-mask, #top .rv-line, #top .rv-clip");
@@ -783,6 +872,18 @@ if (ANIM) {
   }
   function loop(now) { if (visible && !document.hidden) frame(now); else requestAnimationFrame(loop); }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+  const top=document.getElementById("top"), m=top&&top.querySelector(".hero-media");
+  if(!m) return;
+  function fit(){
+    const r=top.getBoundingClientRect(), mh=m.getBoundingClientRect().height;
+    const rest=Math.ceil(r.height - mh + 24);
+    document.documentElement.style.setProperty("--hero-rest", rest+"px");
+  }
+  fit(); addEventListener("resize", fit); document.fonts && document.fonts.ready.then(fit);
 })();
 </script>
 </body>
