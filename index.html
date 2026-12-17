@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AdriLampert Portfolio</title>
+<title>Adri Lampert | Creativity &amp; Soul</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -665,7 +665,7 @@ function route() {
   if (idx < 0) {
     const wasProject = document.body.classList.contains("on-project");
     document.body.classList.remove("on-project");
-    document.title = "AdriLampert Portfolio";
+    document.title = "Adri Lampert | Creativity & Soul";
     if (wasProject) {
       const t = document.getElementById(h || "top");
       if (t) requestAnimationFrame(() => t.scrollIntoView({ behavior: "instant" }));
@@ -674,7 +674,7 @@ function route() {
   }
   renderProject(idx);
   document.body.classList.add("on-project");
-  document.title = PROJECTS[idx].title + " · AdriLampert";
+  document.title = PROJECTS[idx].title + " | Adri Lampert";
   window.scrollTo({ top: 0, behavior: "instant" });
   observe(document.getElementById("project"));
 }
