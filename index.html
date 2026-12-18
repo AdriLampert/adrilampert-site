@@ -818,7 +818,10 @@ document.querySelectorAll('.rgbdots canvas').forEach(c=>engine(c,()=>P));
   if(!m) return;
   function fit(){
     const r=top.getBoundingClientRect(), mh=m.getBoundingClientRect().height;
-    const rest=Math.ceil(r.height - mh + 24);
+    let rest=Math.ceil(r.height - mh + 24);
+    // phones: let the animation grow until the wordmark sits just above the bottom of the screen
+    const svg=top.querySelector(".wordmark svg");
+    if(innerWidth<=900 && svg){ const mb=m.getBoundingClientRect(); rest=Math.ceil(svg.getBoundingClientRect().bottom - mb.bottom + mb.top + scrollY + 20); }
     document.documentElement.style.setProperty("--hero-rest", rest+"px");
   }
   fit(); addEventListener("resize", fit); document.fonts && document.fonts.ready.then(fit);
