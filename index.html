@@ -134,6 +134,7 @@ section.block { padding-block: var(--section); }
 
 /* placeholder image */
 .ph { position: relative; overflow: hidden; background: var(--fog); border-radius: 12px; isolation: isolate; }
+#projects .ph, .p-more .ph { border-radius: 0; }
 .ph-inner { position: absolute; inset: 0; background:
   radial-gradient(120% 90% at 20% 15%, #fafafa 0%, #e6e6e8 40%, #cfcfd3 100%); }
 .ph-inner::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 22px, rgba(11,11,12,.035) 22px 23px); }
@@ -288,7 +289,7 @@ html.anim .rv.in { opacity: 1; transform: none; }
 /* hover: the row expands and an image strip opens beside the service name */
 .svc .svc-row { justify-content: flex-start; align-items: flex-start; }
 .svc-strips { display: flex; gap: .14em; margin-left: .3em; }
-.strip { width: 11.7em; height: 0; border-radius: 10px; overflow: hidden; opacity: 0; transition: height 1.1s cubic-bezier(.2,.7,.2,1), opacity .8s ease; }
+.strip { width: 11.7em; height: 0; border-radius: 0; overflow: hidden; opacity: 0; transition: height 1.1s cubic-bezier(.2,.7,.2,1), opacity .8s ease; }
 .strip img { width: 100%; height: 2.92em; object-fit: cover; display: block; transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
 .svc-row:hover .strip, .svc-row.is-open .strip, .svc-row.seen .strip { height: 2.92em; opacity: 1; }
 .svc-row:hover .strip img, .svc-row.is-open .strip img, .svc-row.seen .strip img { transform: none; }
@@ -312,6 +313,8 @@ html.anim .wordmark.rv-mask svg { transition-delay: var(--d, 0s); }
 html.anim .rv-mask.in .ln > span, html.anim .wordmark.rv-mask.in svg { transform: none; }
 html.anim .rv-clip { clip-path: inset(100% 0 0 0 round 12px); transition: clip-path 1.4s var(--ease-io); transition-delay: var(--d, 0s); }
 html.anim .rv.in .rv-clip, html.anim .rv-group.in .rv-clip, html.anim .rv-clip.in { clip-path: inset(0 0 0 0 round 12px); }
+html.anim #projects .rv-clip, html.anim .p-more .rv-clip { clip-path: inset(100% 0 0 0); }
+html.anim #projects .rv.in .rv-clip, html.anim #projects .rv-clip.in, html.anim .p-more .rv.in .rv-clip, html.anim .p-more .rv-group.in .rv-clip, html.anim .p-more .rv-clip.in { clip-path: inset(0); }
 html.anim .rv-clip > .ph-inner, html.anim .rv-clip > img, html.anim .rv-clip > video, html.anim .rv-clip > canvas { transform: scale(1.18); transition: transform 1.8s var(--ease-out); transition-delay: var(--d, 0s); }
 html.anim .rv.in .rv-clip > *, html.anim .rv-group.in .rv-clip > *, html.anim .rv-clip.in > * { transform: none; }
 html.anim .hero-media.rv-clip { clip-path: inset(100% 0 0 0); }
@@ -405,8 +408,8 @@ html.anim #project .rv-clip > * { transform: none !important; transition: none !
       <div class="svc rv" style="--d:0.12s"><div class="svc-row"><span data-pt="Estratégia de Marca">Brand Strategy</span><div class="svc-strips" aria-hidden="true"><div class="strip"><img src="media/services/brand-strategy-1.jpg" alt="" loading="lazy"></div></div></div></div>
       <div class="svc rv" style="--d:0.18s"><div class="svc-row"><span data-pt="Direção de Arte">Art Direction</span><div class="svc-strips" aria-hidden="true"><div class="strip"><img src="media/services/art-direction-1.jpg" alt="" loading="lazy"></div></div></div></div>
       <div class="svc rv" style="--d:0.24s"><div class="svc-row"><span data-pt="Embalagem">Packaging</span><div class="svc-strips" aria-hidden="true"><div class="strip"><img src="media/services/packaging-1.jpg" alt="" loading="lazy"></div></div></div></div>
-      <div class="svc rv" style="--d:0.30s"><div class="svc-row"><span data-pt="Materiais">Collateral</span><div class="svc-strips" aria-hidden="true"><div class="strip"><img src="media/services/collateral-1.jpg" alt="" loading="lazy"></div></div></div></div>
-      <div class="svc rv" style="--d:0.36s"><div class="svc-row"><span data-pt="Redes Sociais">Social Media</span></div></div>
+      <div class="svc rv" style="--d:0.30s"><div class="svc-row"><span data-pt="Materiais">Collateral</span><div class="svc-strips" aria-hidden="true"><div class="strip"><img src="media/services/collateral-2.jpg" alt="" loading="lazy"></div></div></div></div>
+      <div class="svc rv" style="--d:0.36s"><div class="svc-row"><span data-pt="Redes Sociais">Social Media</span><div class="svc-strips" aria-hidden="true"><div class="strip"><img src="media/services/social-media-2.jpg" alt="" loading="lazy"></div></div></div></div>
     </div>
   </section>
 
